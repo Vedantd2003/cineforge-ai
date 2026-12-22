@@ -58,3 +58,8 @@ def health():
     import shutil
     return {"status": "ok", "app": settings.app_name, "version": settings.app_version,
             "ffmpeg": bool(shutil.which("ffmpeg")), "default_provider": settings.default_ai_provider}
+
+
+_frontend_dist = settings.base_dir.parent / "frontend" / "out"
+if _frontend_dist.is_dir():
+    app.mount("/", StaticFiles(directory=str(_frontend_dist), html=True), name="frontend")
