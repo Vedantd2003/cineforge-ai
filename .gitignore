@@ -1,0 +1,20 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+backend/*.db
+backend/*.db-journal
+backend/storage/uploads/*
+backend/storage/exports/*
+backend/storage/frames/*
+!backend/storage/**/.gitkeep
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+.env
+backend/.env
+frontend/.env.local
+.DS_Store

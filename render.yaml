@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: cineforge-ai-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: DATABASE_URL
+        value: sqlite:///./cineforge.db
+      - key: DEFAULT_AI_PROVIDER
+        value: demo
+      - key: CORS_ORIGINS
+        value: "https://cineforge-ai-frontend.onrender.com,http://localhost:3000"
+
+  - type: web
+    name: cineforge-ai-frontend
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install --no-audit --no-fund && npm run build
+    startCommand: npm run start -- -H 0.0.0.0 -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: BACKEND_URL
+        value: https://cineforge-ai-backend.onrender.com
