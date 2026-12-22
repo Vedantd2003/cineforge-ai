@@ -195,7 +195,7 @@ export function CameraStudio() {
       controls.dispose();
       renderer.dispose();
     };
-  }, [shot?.id]);
+  }, [shot?.id, Boolean(cam)]);
 
   if (!shot || !cam) return <EmptyState icon={<Camera className="w-6 h-6" />} title="No shot selected" body="Direct a project or select a shot to open the 3D Virtual Camera Studio." />;
 
@@ -248,8 +248,8 @@ export function CameraStudio() {
             <div className="flex-1" />
             <span className="text-[11px] font-mono text-slate-400">{Math.round(sampled.focal)}mm · f/{cam.aperture_f} · FOV {Math.round(2 * (180 / Math.PI) * Math.atan(24 / (2 * Math.max(12, sampled.focal))))}°</span>
           </div>
-          <div className="flex-1 min-h-[340px] relative">
-            <div ref={mountRef} className="w-full h-full" />
+          <div className="flex-1 h-[420px] min-h-[360px] relative">
+            <div ref={mountRef} className="w-full h-full min-h-[360px]" />
             <div className="absolute top-3 left-3 chip bg-black/75 border-studio-border text-slate-300 pointer-events-none">
               SHOT {shot.shot_number} · {shot.title} · {viewMode === "camera" ? "THROUGH LENS" : "STAGE VIEW"}
             </div>
